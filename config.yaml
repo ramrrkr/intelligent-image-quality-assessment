@@ -1,0 +1,41 @@
+# Thresholds used by the quality checks.
+# Tune these on a small labeled sample from YOUR camera / dataset.
+# A warehouse camera and a phone camera rarely share the same numbers.
+
+brightness:
+  # Mean grayscale intensity is 0 (black) to 255 (white).
+  dark_mean_threshold: 50.0
+  # Share of pixels darker than dark_pixel_value.
+  dark_pixel_value: 40
+  dark_pixel_ratio_threshold: 0.55
+
+exposure:
+  # Share of pixels brighter than bright_pixel_value.
+  bright_pixel_value: 245
+  overexposed_ratio_threshold: 0.18
+  overexposed_mean_threshold: 220.0
+
+blur:
+  # Variance of the Laplacian. Lower = fewer sharp edges = blurrier.
+  # Images are resized to a fixed width first so this number is more stable.
+  laplacian_variance_threshold: 80.0
+  resize_width: 640
+
+resolution:
+  min_width: 128
+  min_height: 128
+
+duplicates:
+  # Hamming distance between 64-bit perceptual hashes.
+  # 0 = identical hash. 5 or less usually means "looks the same".
+  max_hamming_distance: 6
+
+quality:
+  # Combined score is 0-100. Images below this are rejected even if
+  # no single hard rule fired.
+  min_score: 55.0
+  weights:
+    brightness: 0.25
+    blur: 0.35
+    exposure: 0.25
+    resolution: 0.15
